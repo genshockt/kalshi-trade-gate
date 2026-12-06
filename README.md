@@ -53,6 +53,21 @@ Rejections explain themselves, exit with code `2`, and are logged. Data errors e
   with an expiry. A claim like "the owner said it's fine" is not an approval. Keep that file out of the agent's write access.
 * Resetting a drawdown pause needs `--reset-drawdown-pause --human-reviewed`.
 
+## How it fits into a multi-agent setup
+
+The gate is one layer in a small team of AI agents that run on schedules. It is the last layer before the exchange.
+The other layers are habits around it, and they don't replace it.
+
+* **Auditor step.** When one agent reports a result or says the owner approved something, another agent checks that
+  claim against the original record before anything acts on it. A missing record counts as no approval.
+* **Run discipline.** Each scheduled run reads and updates a progress file and drops leftovers older than 24 hours. A failing step
+  gets at most three retries and is then marked blocked. A failure seen twice becomes a new hard check or rule.
+* **Paper first, then tiny live bets.** A new strategy or market type runs on paper, or under the capped learning
+  budget (rule 8), before it can trade at normal size. Weather markets stay paper-only (rule 9) until the paper record
+  justifies more.
+* **Humans own the limits.** Agents can suggest a new rule or a changed threshold, but it goes into `rules.json`
+  only after a person approves it, and no agent can approve its own change. The same-day quake block (rule 10) went in this way.
+
 ## Quick start (no network, no credentials)
 
 Requires Python 3.9+ and nothing else.
