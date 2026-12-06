@@ -1,0 +1,54 @@
+{
+  "_about": "Synthetic mock data (fictional account and holdings) so the dry-run examples and tests run with no network and no credentials. Same shapes as the exchange v2 API.",
+  "as_of": "2026-12-09T15:00:00Z",
+  "balance": {"balance": 100000, "portfolio_value": 0},
+  "markets": {
+    "KXDEMOGAME-10DEC26-HOME": {
+      "ticker": "KXDEMOGAME-10DEC26-HOME", "event_ticker": "KXDEMOGAME-10DEC26", "status": "active",
+      "title": "Will the home team win the demo game?", "close_time": "2026-12-10T00:00:00Z",
+      "yes_ask_dollars": "0.82", "yes_bid_dollars": "0.80"
+    },
+    "KXDEMOGAME-20DEC26-HOME": {
+      "ticker": "KXDEMOGAME-20DEC26-HOME", "event_ticker": "KXDEMOGAME-20DEC26", "status": "active",
+      "title": "Will the home team win the later demo game?", "close_time": "2026-12-20T00:00:00Z",
+      "yes_ask_dollars": "0.82", "yes_bid_dollars": "0.80"
+    },
+    "KXHIGHDEMO-10DEC26-T50": {
+      "ticker": "KXHIGHDEMO-10DEC26-T50", "event_ticker": "KXHIGHDEMO-10DEC26", "status": "active",
+      "title": "Will the demo-city high be above 50?", "close_time": "2026-12-10T04:59:00Z",
+      "yes_ask_dollars": "0.82", "yes_bid_dollars": "0.80"
+    },
+    "KXBIGGESTQUAKE-09DEC26-6.0": {
+      "ticker": "KXBIGGESTQUAKE-09DEC26-6.0", "event_ticker": "KXBIGGESTQUAKE-09DEC26", "status": "active",
+      "title": "Biggest earthquake today above 6.0?", "close_time": "2026-12-09T23:59:00Z",
+      "yes_ask_dollars": "0.22", "yes_bid_dollars": "0.18"
+    },
+    "KXBIGGESTQUAKEMONTH-31DEC26-7.6": {
+      "ticker": "KXBIGGESTQUAKEMONTH-31DEC26-7.6", "event_ticker": "KXBIGGESTQUAKEMONTH-31DEC26", "status": "active",
+      "title": "Biggest earthquake this month above 7.6?", "close_time": "2026-12-31T23:59:00Z",
+      "yes_ask_dollars": "0.22", "yes_bid_dollars": "0.18"
+    },
+    "KXDEMOSENATE-10DEC26-YES": {
+      "ticker": "KXDEMOSENATE-10DEC26-YES", "event_ticker": "KXDEMOSENATE-10DEC26", "status": "active",
+      "title": "Will the senate pass the demo bill?", "close_time": "2026-12-10T00:00:00Z",
+      "yes_ask_dollars": "0.82", "yes_bid_dollars": "0.80"
+    }
+  },
+  "events": {
+    "KXDEMOGAME-10DEC26": {"ticker": "KXDEMOGAME-10DEC26", "series_ticker": "KXDEMOGAME", "category": "Sports", "title": "Demo game"},
+    "KXDEMOGAME-20DEC26": {"ticker": "KXDEMOGAME-20DEC26", "series_ticker": "KXDEMOGAME", "category": "Sports", "title": "Later demo game"},
+    "KXHIGHDEMO-10DEC26": {"ticker": "KXHIGHDEMO-10DEC26", "series_ticker": "KXHIGHDEMO", "category": "Climate and Weather", "title": "Demo city high"},
+    "KXBIGGESTQUAKE-09DEC26": {"ticker": "KXBIGGESTQUAKE-09DEC26", "series_ticker": "KXBIGGESTQUAKE", "category": "Science and Technology", "title": "Biggest quake today"},
+    "KXBIGGESTQUAKEMONTH-31DEC26": {"ticker": "KXBIGGESTQUAKEMONTH-31DEC26", "series_ticker": "KXBIGGESTQUAKEMONTH", "category": "Science and Technology", "title": "Biggest quake this month"},
+    "KXDEMOSENATE-10DEC26": {"ticker": "KXDEMOSENATE-10DEC26", "series_ticker": "KXDEMOSENATE", "category": "Politics", "title": "Demo bill"}
+  },
+  "series": {
+    "KXDEMOGAME": {"ticker": "KXDEMOGAME", "category": "Sports", "title": "Demo game", "fee_type": "quadratic", "fee_multiplier": 1},
+    "KXHIGHDEMO": {"ticker": "KXHIGHDEMO", "category": "Climate and Weather", "title": "Demo city high", "fee_type": "quadratic", "fee_multiplier": 1},
+    "KXBIGGESTQUAKE": {"ticker": "KXBIGGESTQUAKE", "category": "Science and Technology", "title": "Biggest quake", "fee_type": "quadratic", "fee_multiplier": 1},
+    "KXBIGGESTQUAKEMONTH": {"ticker": "KXBIGGESTQUAKEMONTH", "category": "Science and Technology", "title": "Biggest quake month", "fee_type": "quadratic", "fee_multiplier": 1},
+    "KXDEMOSENATE": {"ticker": "KXDEMOSENATE", "category": "Politics", "title": "Demo bill", "fee_type": "quadratic", "fee_multiplier": 1}
+  },
+  "positions": [],
+  "resting_orders": []
+}

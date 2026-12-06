@@ -1,0 +1,8 @@
+{
+  "rules_path": "rules.json",
+  "state_dir": "./state",
+  "source": "mock",
+  "snapshot_path": "examples/snapshot.json",
+  "get_command": "",
+  "order_command": ""
+}

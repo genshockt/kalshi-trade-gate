@@ -1,0 +1,87 @@
+{
+  "_about": "Every threshold the gate enforces lives here. Fractions are 0-1 (0.05 = 5%). Edit values, not code. Rules marked HARD cannot be overridden by a human approval id; the rest ('soft') can.",
+  "global": {
+    "timezone": "America/New_York",
+    "limit_orders_only": true,
+    "_limit_note": "HARD. Price must be an integer 1-99 cents. The gate never builds a market order.",
+    "blocked_categories": ["Politics", "Elections"],
+    "blocked_title_keywords": [
+      "president", "congress", "senate", "election", "governor", "mayor",
+      "supreme court", "white house", "nominee", "primary", "tariff", "cabinet", "impeach"
+    ],
+    "_blocked_note": "HARD. Optional category/keyword block. Empty both lists to disable.",
+    "require_expiry_if_resting": true,
+    "max_resting_expiry_hours": 12,
+    "_expiry_note": "A bid below the current ask would rest on the book. Resting bids need an expiry no more than this many hours out and before market close.",
+    "max_resting_orders": 4,
+    "settle_time_field": "close_time",
+    "selling_needs_human_approval": true,
+    "_selling_note": "Buying the opposite side of a market you already hold is a close/sell and needs a human approval id.",
+    "no_repeat_market_for_auto": true,
+    "paper_only": {
+      "enabled": true,
+      "series_prefixes": ["KXHIGH", "KXLOW"],
+      "_note": "HARD. Weather markets are paper-only: the gate rejects live orders on these series. Pass --paper to run every other check as a hypothetical (nothing is ever placed in paper mode)."
+    },
+    "fee": {
+      "assume_taker_unless_post_only": true,
+      "_note": "Orders with no --expire are priced as taker orders; post-only (--expire) orders as maker. Fee data comes from the series record; if it is missing the gate assumes the standard taker fee, never $0. See trade_gate/fees.py."
+    },
+    "same_day_quake": {
+      "enabled": true,
+      "series_prefixes": ["KXBIGGESTQUAKE"],
+      "series_regex": "^KX.*QUAKE",
+      "_note": "HARD. No resting or post-only bids on earthquake series on the local day the market closes. A limit that fills immediately is allowed (the caller must have checked a fresh official feed first). Mid-month markets are not blocked until their close day. If close_time is missing, a resting order is refused (fail closed). Reason: a resting bid can fill seconds after a large quake, when the price is already stale."
+    }
+  },
+  "types": {
+    "normal": {
+      "_about": "Automated trade.",
+      "min_win_chance": 0.8,
+      "min_score": 8.0,
+      "min_expected_return": 0.1,
+      "high_prob_threshold": 0.95,
+      "high_prob_min_expected_return": 0.05,
+      "max_stake_frac": 0.05,
+      "balance_basis": "cash",
+      "max_hours_to_settle": 36,
+      "group_cap_frac": 0.05
+    },
+    "locked": {
+      "_about": "Official data already decides the outcome (>=99%). Larger sizing while account value is below the ceiling.",
+      "min_win_chance": 0.99,
+      "min_score": 8.0,
+      "min_expected_return": 0.03,
+      "max_stake_frac": 0.2,
+      "balance_basis": "cash",
+      "max_hours_to_settle": 36,
+      "group_cap_frac": 0.2,
+      "combined_open_cap_frac": 0.6,
+      "account_value_ceiling": 1000,
+      "_ceiling_note": "At or above this account value, locked trades fall back to normal sizing."
+    },
+    "learning": {
+      "_about": "Small capped bets used to calibrate the estimator.",
+      "min_score": 5.0,
+      "min_win_chance": 0.5,
+      "min_expected_return": 0.0,
+      "max_per_trade_usd": 5.0,
+      "weekly_budget_usd": 40.0,
+      "_budget_note": "Resets Monday 00:00 in global.timezone. Spend is summed from the gate's own ledger of placed learning orders.",
+      "max_days_to_settle": 7,
+      "pause_if_account_below_usd": 200.0
+    }
+  },
+  "correlated_groups": {
+    "_about": "Positions that share a driver count as one group. Regex on market ticker -> group key via the named capture 'key'. Fallback group = event ticker.",
+    "patterns": [
+      {"regex": "^KX(?:HIGH|LOW)T?(?P<key>[A-Z]+-[0-9A-Z]+)-", "label": "weather city-day"}
+    ]
+  },
+  "drawdown": {
+    "enabled": true,
+    "limit_frac": 0.15
+  },
+  "execution_enabled": false,
+  "_execution_note": "Ships OFF. With it off the gate only validates and never places an order. Set true only after you have wired config.order_command and tested end to end."
+}

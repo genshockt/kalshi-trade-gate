@@ -1,0 +1,26 @@
+# Runtime state: ledger, logs, lock, drawdown state, approvals, one-time pass
+state/
+*.log
+*.lock
+.gate_pass
+ledger.json
+drawdown_state.json
+approvals.json
+deposits.json
+
+# Local config and anything that could hold credentials
+config.json
+*.key
+*.pem
+.env
+.env.*
+secrets/
+
+# Python / editor / backups
+__pycache__/
+*.pyc
+*.bak
+*.bak-*
+.venv/
+.idea/
+.vscode/
